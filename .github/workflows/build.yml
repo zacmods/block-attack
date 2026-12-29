@@ -50,13 +50,21 @@ jobs:
           # Any error about Block Attack's own data (recipes, advancements, loot tables, block states) fails the build.
           if grep -iE "blockattack:" server-log.txt | grep -iE "error|couldn't|failed to (load|parse)"; then exit 1; fi
 
+      - name: Client test with screenshots
+        id: client
+        if: steps.build.outcome == 'success'
+        run: |
+          # Runs the real game on a virtual screen; the test plays with real key presses and saves screenshots.
+          set -o pipefail
+          timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew :block-attack-fabric:runClientGameTest 2>&1 | tee client-log.txt
+
       - name: API dump (only if .github/inspect.txt lists classes)
         if: always() && hashFiles('.github/inspect.txt') != ''
         run: |
           # Every Minecraft jar Loom downloaded (common, client, merged); each class is read from whichever has it.
           # Only this branch's Minecraft version: the Gradle cache can also hold jars of other versions.
           mc=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
-          cp=$(find ~/.gradle .gradle -name '*.jar' -size +5M 2>/dev/null | grep -i minecraft | grep -v sources | grep -F "/$mc/" | tr '\n' ':')
+          cp=$(find ~/.gradle .gradle -name '*.jar' -size +5M 2>/dev/null | grep -i minecraft | grep -v sources | grep -F "/$mc/" | tr '\n' ':'):$(find ~/.gradle -name 'fabric-client-gametest-api*.jar' | grep -v sources | tr '\n' ':')
           echo "classpath: $cp" > api-dump.txt
           while read -r cls; do
             [ -z "$cls" ] && continue
@@ -86,16 +94,20 @@ jobs:
           TOKEN: ${{ github.token }}
           OUTCOME: ${{ steps.build.outcome }}
           SMOKE: ${{ steps.smoke.outcome }}
+          CLIENT: ${{ steps.client.outcome }}
         run: |
           mkdir -p /tmp/out
           cp build-log.txt /tmp/out/ 2>/dev/null || true
           cp api-dump.txt /tmp/out/ 2>/dev/null || true
           cp server-log.txt smoke-summary.txt /tmp/out/ 2>/dev/null || true
           cp block-attack-fabric/build/libs/*.jar /tmp/out/ 2>/dev/null || true
+          cp client-log.txt /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out/screenshots
+          find block-attack-fabric -path '*screenshots*' -name '*.png' -exec cp {} /tmp/out/screenshots/ \; 2>/dev/null || true
           mkdir -p /tmp/out/test-results
           cp block-attack-core/build/test-results/test/*.xml /tmp/out/test-results/ 2>/dev/null || true
-          printf 'commit=%s\noutcome=%s\nsmoke=%s\nrun=%s/%s/actions/runs/%s\n' \
-            "$GITHUB_SHA" "$OUTCOME" "$SMOKE" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > /tmp/out/status.txt
+          printf 'commit=%s\noutcome=%s\nsmoke=%s\nclient=%s\nrun=%s/%s/actions/runs/%s\n' \
+            "$GITHUB_SHA" "$OUTCOME" "$SMOKE" "$CLIENT" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > /tmp/out/status.txt
           cd /tmp/out
           OUT=builds; [ "$GITHUB_REF_NAME" = main ] || OUT="builds-$GITHUB_REF_NAME"
           git init -q -b "$OUT"

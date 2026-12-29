@@ -33,6 +33,17 @@ dependencies {
 	include project(":block-attack-core")
 }
 
+// The client test (src/gametest) runs the real game, plays a little and takes screenshots. See README.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "blockattack-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
 // The models of the ships, cannon, shots and bombs are written during the build from the sprites in
 // block-attack-core and the themes in BlockTheme.java, so changing either needs nothing else.
 sourceSets {
