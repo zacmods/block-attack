@@ -316,6 +316,7 @@ public final class SmokeTest {
 			for (Part part : Part.values()) {
 				check(!theme.vanillaLook(part).isAir(), "no block called " + theme.blockName(part));
 			}
+			check(!theme.bunker().vanillaLook().isAir(), "no block for bunker " + theme.bunker());
 		}
 		pass("every block the themes name exists");
 	}

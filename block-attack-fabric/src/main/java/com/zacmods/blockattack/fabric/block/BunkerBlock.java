@@ -3,11 +3,12 @@ package com.zacmods.blockattack.fabric.block;
 import com.zacmods.blockattack.fabric.game.BoardOwnership;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -20,19 +21,20 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 public class BunkerBlock extends Block {
 	/** Bricks that have a cracked version in vanilla. */
 	public enum Material implements StringRepresentable {
-		STONE(Blocks.STONE_BRICKS),
-		DEEPSLATE(Blocks.DEEPSLATE_BRICKS),
-		NETHER(Blocks.NETHER_BRICKS);
+		STONE("stone_bricks"),
+		DEEPSLATE("deepslate_bricks"),
+		NETHER("nether_bricks");
 
-		private final Block look;
+		/** By name, not a Block: the build uses this too, where Minecraft's blocks can't be loaded. */
+		private final String blockName;
 
-		Material(Block look) {
-			this.look = look;
+		Material(String blockName) {
+			this.blockName = blockName;
 		}
 
 		/** For debris. */
 		public BlockState vanillaLook() {
-			return look.defaultBlockState();
+			return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(blockName)).defaultBlockState();
 		}
 
 		@Override
