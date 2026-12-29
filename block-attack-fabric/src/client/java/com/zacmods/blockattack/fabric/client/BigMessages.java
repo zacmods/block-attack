@@ -60,16 +60,16 @@ public final class BigMessages {
 
 	private static void extract(GuiGraphicsExtractor graphics) {
 		long now = Util.getMillis();
-		drawStatus(graphics, now);
+		drawStatus(graphics);
 		countdown = draw(graphics, countdown, now);
 		popup = draw(graphics, popup, now);
 		info = draw(graphics, info, now);
 	}
 
 	/** Score, wave and lives at the top of the screen, twice normal size: the board is too far away to read text on. */
-	private static void drawStatus(GuiGraphicsExtractor graphics, long now) {
+	private static void drawStatus(GuiGraphicsExtractor graphics) {
 		LocalPlayer player = Minecraft.getInstance().player;
-		if (status == null || now - statusMs > STATUS_MS || player == null || !player.getMainHandItem().is(ModItems.REMOTE)) {
+		if (!showingStatus() || player == null || !player.getMainHandItem().is(ModItems.REMOTE)) {
 			return;
 		}
 		String text = "Score " + status.score() + "    Wave " + status.wave() + "    Lives " + status.lives();
@@ -83,6 +83,11 @@ public final class BigMessages {
 		graphics.fill(-textWidth / 2 - 4, -2, textWidth / 2 + 4, font.lineHeight + 1, 0x80000000);
 		graphics.text(font, text, -textWidth / 2, 0, 0xFFFFFFFF, true);
 		pose.popMatrix();
+	}
+
+	/** True while the score line of a running (or paused) game is showing. */
+	public static boolean showingStatus() {
+		return status != null && Util.getMillis() - statusMs <= STATUS_MS;
 	}
 
 	/** Draws one message; returns null once it has finished. */

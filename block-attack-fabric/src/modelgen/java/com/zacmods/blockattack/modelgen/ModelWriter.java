@@ -15,7 +15,7 @@ import java.util.Locale;
  * {@link BlockTheme} from the sprites the game itself uses for hits, so what you see is exactly what you
  * can shoot.
  *
- * <p>Each part gets one shape model, a cube for each square of its sprite (in two pieces, front and sides), drawn to fit a single block.
+ * <p>Each part gets one shape model, a cube for each square of its sprite, drawn to fit a single block.
  * Each theme then only adds a texture to it.
  */
 public final class ModelWriter {
@@ -54,34 +54,30 @@ public final class ModelWriter {
 				if (!s.solid(x, y)) {
 					continue;
 				}
-				// The front is drawn at full brightness, whichever way the board faces; the sides are shaded for depth.
-				elements.add(cube(x, y, size, false, List.of("south")));
-				List<String> sides = new ArrayList<>(List.of("north"));
+				List<String> faces = new ArrayList<>();
+				faces.add("south");
+				faces.add("north");
 				// Faces against a neighbouring square are never seen.
 				if (!s.solid(x - 1, y)) {
-					sides.add("west");
+					faces.add("west");
 				}
 				if (!s.solid(x + 1, y)) {
-					sides.add("east");
+					faces.add("east");
 				}
 				if (!s.solid(x, y - 1)) {
-					sides.add("down");
+					faces.add("down");
 				}
 				if (!s.solid(x, y + 1)) {
-					sides.add("up");
+					faces.add("up");
 				}
-				elements.add(cube(x, y, size, true, sides));
+				List<String> lines = faces.stream()
+						.map(f -> "        \"" + f + "\": { \"uv\": [0, 0, 16, 16], \"texture\": \"#all\" }").toList();
+				elements.add("    {\n      \"from\": [%s, %s, 0],\n      \"to\": [%s, %s, %s],\n      \"faces\": {\n%s\n      }\n    }"
+						.formatted(num(x * size), num(y * size), num((x + 1) * size), num((y + 1) * size), num(size),
+								String.join(",\n", lines)));
 			}
 		}
 		return "{\n  \"textures\": {\n    \"particle\": \"#all\"\n  },\n  \"elements\": [\n" + String.join(",\n", elements) + "\n  ]\n}\n";
-	}
-
-	private static String cube(int x, int y, double size, boolean shade, List<String> faces) {
-		List<String> lines = faces.stream()
-				.map(f -> "        \"" + f + "\": { \"uv\": [0, 0, 16, 16], \"texture\": \"#all\" }").toList();
-		return "    {\n      \"from\": [%s, %s, 0],\n      \"to\": [%s, %s, %s],\n      \"shade\": %s,\n      \"faces\": {\n%s\n      }\n    }"
-				.formatted(num(x * size), num(y * size), num((x + 1) * size), num((y + 1) * size), num(size), shade,
-						String.join(",\n", lines));
 	}
 
 	private static String num(double v) {

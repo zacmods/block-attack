@@ -11,15 +11,16 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Which vanilla blocks everything looks like it's made of. To change a theme, swap the names below; to
  * add one, add a line. Pick full blocks that look the same on every side, whose texture has the same name
- * as the block (pink_wool, gold_block...). The build writes the models from this list.
+ * as the block (pink_wool, gold_block...). Bright ones work best: Minecraft darkens moving blocks by up to
+ * half, depending on which way the board faces. The build writes the models from this list.
  */
 public enum BlockTheme implements StringRepresentable {
 	//         label          anvil                gem                   jar                moth                bonus ship       cannon             bunkers
-	CONCRETE("Concrete", "purple_concrete", "lime_concrete", "orange_concrete", "magenta_concrete", "red_concrete", "white_concrete",
+	CONCRETE("Concrete", "magenta_concrete", "lime_concrete", "yellow_concrete", "pink_concrete", "red_concrete", "white_concrete",
 			BunkerBlock.Material.STONE),
 	BUILDER("Builder", "purpur_block", "prismarine_bricks", "honeycomb_block", "bricks", "gold_block", "iron_block",
 			BunkerBlock.Material.DEEPSLATE),
-	WOOL("Wool", "blue_wool", "lime_wool", "yellow_wool", "pink_wool", "red_wool", "white_wool",
+	WOOL("Wool", "light_blue_wool", "lime_wool", "yellow_wool", "pink_wool", "red_wool", "white_wool",
 			BunkerBlock.Material.STONE),
 	ORES("Ore blocks", "lapis_block", "emerald_block", "gold_block", "redstone_block", "diamond_block", "iron_block",
 			BunkerBlock.Material.NETHER);

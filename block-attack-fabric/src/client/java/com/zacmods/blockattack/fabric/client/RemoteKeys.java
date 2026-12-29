@@ -59,13 +59,13 @@ public final class RemoteKeys {
 	}
 
 	/**
-	 * A small, always-there reminder in the top-right corner, clear of the cannon, while a Remote is in hand: how to pause
-	 * and stop, using whatever keys the player has bound. An unlinked Remote says how to link it.
+	 * A small reminder in the top-right corner while a Remote is in hand and no game is running: how to
+	 * pause and stop, using whatever keys the player has bound. An unlinked Remote says how to link it.
 	 */
 	private static void extractHint(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
-		if (player == null || !player.getMainHandItem().is(ModItems.REMOTE)) {
+		if (player == null || !player.getMainHandItem().is(ModItems.REMOTE) || BigMessages.showingStatus()) {
 			return;
 		}
 		String pauseKey = PAUSE.getTranslatedKeyMessage().getString();
@@ -80,7 +80,7 @@ public final class RemoteKeys {
 		int pad = 4;
 		int lineHeight = font.lineHeight + 2;
 		int right = graphics.guiWidth() - 6;
-		int top = 30; // below the score line
+		int top = 6;
 		int bottom = top + lines.length * lineHeight + pad;
 		int left = right - width - pad * 2;
 		graphics.fill(left, top, right, bottom, 0x80000000);

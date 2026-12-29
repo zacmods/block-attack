@@ -32,8 +32,10 @@ public final class ModBlocks {
 			"bunker",
 			BunkerBlock::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).randomTicks()
-					// Drawn fully lit, like the ships, so the board can be played at night. Gives off no light.
+					// Drawn fully lit, like the ships, so the board can be played at night. Minecraft only does
+					// that properly for blocks that give off a little light, as magma blocks do.
 					.emissiveRendering(state -> true)
+					.lightLevel(state -> 1)
 	);
 
 	/** What the display entities show: ships, cannon, shots and bombs. Never placed in the world. */
@@ -51,7 +53,7 @@ public final class ModBlocks {
 					// Some looks are invisible, so the frame never hides the faces of the blocks beside it.
 					.noOcclusion()
 					.emissiveRendering(state -> true)
-					.lightLevel(state -> state.getValue(FrameBlock.LOOK) == FrameBlock.Look.LIGHT ? 15 : 0)
+					.lightLevel(state -> state.getValue(FrameBlock.LOOK) == FrameBlock.Look.LIGHT ? 15 : 1)
 	);
 
 	private ModBlocks() {
