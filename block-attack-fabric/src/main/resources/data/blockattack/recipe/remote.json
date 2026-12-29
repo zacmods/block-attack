@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "L": "minecraft:lever",
+    "B": "minecraft:stone_button",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " L ",
+    "BIB",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "blockattack:remote"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "blockattack:block/game_base",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "blockattack:block/game_base",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "blockattack:block/game_base"
+    },
+    "facing=west": {
+      "model": "blockattack:block/game_base",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "cracked=false,material=stone": {
+      "model": "minecraft:block/stone_bricks"
+    },
+    "cracked=true,material=stone": {
+      "model": "minecraft:block/cracked_stone_bricks"
+    },
+    "cracked=false,material=deepslate": {
+      "model": "minecraft:block/deepslate_bricks"
+    },
+    "cracked=true,material=deepslate": {
+      "model": "minecraft:block/cracked_deepslate_bricks"
+    },
+    "cracked=false,material=nether": {
+      "model": "minecraft:block/nether_bricks"
+    },
+    "cracked=true,material=nether": {
+      "model": "minecraft:block/cracked_nether_bricks"
+    }
+  }
+}

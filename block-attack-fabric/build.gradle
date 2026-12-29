@@ -33,7 +33,24 @@ dependencies {
 	include project(":block-attack-core")
 }
 
-// MODELS
+// The models of the ships, cannon, shots and bombs are written during the build from the sprites in
+// block-attack-core and the themes in BlockTheme.java, so changing either needs nothing else.
+sourceSets {
+	modelgen {
+		compileClasspath += sourceSets.main.output.classesDirs + sourceSets.main.compileClasspath
+		runtimeClasspath += sourceSets.main.output.classesDirs + sourceSets.main.compileClasspath
+	}
+}
+def generatedResources = layout.buildDirectory.dir("generated/resources")
+tasks.register("generateModels", JavaExec) {
+	classpath = sourceSets.modelgen.runtimeClasspath
+	mainClass = "com.zacmods.blockattack.modelgen.ModelWriter"
+	args generatedResources.get().asFile.absolutePath
+	outputs.dir(generatedResources)
+}
+sourceSets.main.resources.srcDir(generatedResources)
+tasks.named("processResources") { dependsOn("generateModels") }
+tasks.matching { it.name == "sourcesJar" }.configureEach { dependsOn("generateModels") }
 
 processResources {
 	def version = project.version
