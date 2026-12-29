@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "blockattack",
+	"version": "${version}",
+	"name": "Block Attack",
+	"description": "A giant arcade shooter you build and play in the world: a fleet of block-built ships marches down from the sky.",
+	"authors": [
+		"ZacMods"
+	],
+	"license": "MIT",
+	"icon": "assets/blockattack/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zacmods.blockattack.fabric.BlockAttack"
+		],
+		"client": [
+			"com.zacmods.blockattack.fabric.client.BlockAttackClient"
+		]
+	},
+	"mixins": [
+		"blockattack.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
