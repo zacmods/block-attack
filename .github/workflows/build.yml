@@ -55,8 +55,10 @@ jobs:
         if: steps.build.outcome == 'success'
         run: |
           # Runs the real game on a virtual screen; the test plays with real key presses and saves screenshots.
+          # The runner has no graphics card, so Mesa's software drivers draw everything.
           set -o pipefail
-          timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew :block-attack-fabric:runClientGameTest 2>&1 | tee client-log.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl-mesa0 mesa-vulkan-drivers libvulkan1 > /dev/null
+          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" ./gradlew :block-attack-fabric:runClientGameTest 2>&1 | tee client-log.txt
 
       - name: API dump (only if .github/inspect.txt lists classes)
         if: always() && hashFiles('.github/inspect.txt') != ''
