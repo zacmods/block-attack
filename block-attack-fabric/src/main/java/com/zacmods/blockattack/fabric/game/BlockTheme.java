@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public enum BlockTheme implements StringRepresentable {
 	//         label          anvil                gem                   jar                moth                bonus ship       cannon             bunkers
-	CONCRETE("Concrete", "purple_concrete", "cyan_concrete", "orange_concrete", "magenta_concrete", "red_concrete", "white_concrete",
+	CONCRETE("Concrete", "purple_concrete", "lime_concrete", "orange_concrete", "magenta_concrete", "red_concrete", "white_concrete",
 			BunkerBlock.Material.STONE),
 	BUILDER("Builder", "purpur_block", "prismarine_bricks", "honeycomb_block", "bricks", "gold_block", "iron_block",
 			BunkerBlock.Material.DEEPSLATE),

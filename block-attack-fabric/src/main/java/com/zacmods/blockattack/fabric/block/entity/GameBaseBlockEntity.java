@@ -18,6 +18,7 @@ import com.zacmods.blockattack.fabric.game.FrameStyle;
 import com.zacmods.blockattack.fabric.game.BoardVisuals;
 import com.zacmods.blockattack.fabric.game.LoadedBases;
 import com.zacmods.blockattack.fabric.network.RemoteControl;
+import com.zacmods.blockattack.fabric.network.StatusPayload;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -54,6 +55,7 @@ public class GameBaseBlockEntity extends BlockEntity {
 	private static final int FRAME_CHECK_INTERVAL = 20;
 	private static final int CONTROLLER_CHECK_INTERVAL = 10;
 	private static final int STRAY_SWEEP_INTERVAL = 100;
+	private static final int STATUS_INTERVAL = 20;
 	/** How long the final scene stays up after a game ends. */
 	private static final int ENDING_TICKS = 50;
 	/** Blocks in the way of a new board are marked with sparks for this long. */
@@ -81,6 +83,9 @@ public class GameBaseBlockEntity extends BlockEntity {
 	/** What was in the way the last time the board didn't fit. */
 	private List<BlockPos> blockers = List.of();
 	private int markTimer;
+	@Nullable
+	private StatusPayload lastStatus;
+	private int statusTimer;
 	/** Set while the board is ready and waiting for the first game key. */
 	@Nullable
 	private Difficulty readyDifficulty;
@@ -167,8 +172,28 @@ public class GameBaseBlockEntity extends BlockEntity {
 		BlockAttackGame shown = game != null ? game : ending;
 		drawBunkers(level, shown);
 		visuals.update(level, geometry, shown, game != null);
+		sendStatus(level);
 		// The game changes every tick: make sure the newest state is what gets saved with the chunk.
 		setChanged();
+	}
+
+	/** The score line on the screens of players holding this board's Remote: on every change, and once a second. */
+	private void sendStatus(ServerLevel level) {
+		if (game == null) {
+			lastStatus = null;
+			return;
+		}
+		StatusPayload status = new StatusPayload((int) Math.min(Integer.MAX_VALUE, game.score()), game.wave(), game.lives());
+		if (--statusTimer > 0 && status.equals(lastStatus)) {
+			return;
+		}
+		statusTimer = STATUS_INTERVAL;
+		lastStatus = status;
+		for (ServerPlayer p : playersNearby(level)) {
+			if (RemoteControl.controls(p, this)) {
+				Popups.status(p, status);
+			}
+		}
 	}
 
 	/** Keeps sparks on whatever was in the way of a board that didn't fit, for a few seconds. */
@@ -235,8 +260,13 @@ public class GameBaseBlockEntity extends BlockEntity {
 				game = new BlockAttackGame(difficulty, level.getRandom().nextLong());
 				game.start();
 				visuals.setGameHeader(playerName);
-				messageNearby(level, Component.literal(playerName + " started a game of Block Attack ("
-						+ BoardSettings.difficultyLabel(difficulty) + ")."));
+				// Not to the player: chat would cover the cannon just as they need it.
+				for (ServerPlayer p : playersNearby(level)) {
+					if (!p.getUUID().equals(playerId)) {
+						p.sendSystemMessage(Component.literal(playerName + " started a game of Block Attack on "
+								+ BoardSettings.difficultyName(difficulty) + "."));
+					}
+				}
 			}
 			return;
 		}
@@ -245,7 +275,12 @@ public class GameBaseBlockEntity extends BlockEntity {
 
 	private void handleEvent(ServerLevel level, GameEvent event) {
 		switch (event) {
-			case GameEvent.WaveStarted wave -> popupNearby(level, "Wave " + wave.wave());
+			case GameEvent.WaveStarted wave -> {
+				// The first wave starts under "Go!", and needs no announcing.
+				if (wave.wave() > 1) {
+					popupNearby(level, "Wave " + wave.wave());
+				}
+			}
 			case GameEvent.WaveCleared cleared -> popupNearby(level, "Wave cleared! +" + cleared.points());
 			case GameEvent.BonusDestroyed bonus -> popupNearby(level, "Bonus ship! +" + bonus.points());
 			case GameEvent.ExtraLife life -> popupNearby(level, "Extra life!");

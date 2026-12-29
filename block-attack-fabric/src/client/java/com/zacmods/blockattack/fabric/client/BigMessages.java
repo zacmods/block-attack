@@ -1,13 +1,16 @@
 package com.zacmods.blockattack.fabric.client;
 
 import com.zacmods.blockattack.fabric.BlockAttack;
+import com.zacmods.blockattack.fabric.item.ModItems;
 import com.zacmods.blockattack.fabric.network.BigMessagePayload;
+import com.zacmods.blockattack.fabric.network.StatusPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Util;
 import org.joml.Matrix3x2fStack;
 
@@ -25,6 +28,11 @@ public final class BigMessages {
 	private static Shown popup;
 	private static Shown info;
 
+	/** The score line, and when it last came: the server repeats it every second while a game runs. */
+	private static StatusPayload status;
+	private static long statusMs;
+	private static final int STATUS_MS = 2500;
+
 	private static final int FADE_MS = 250;
 	private static final int POP_IN_MS = 120;
 
@@ -33,6 +41,10 @@ public final class BigMessages {
 
 	public static void initialize() {
 		ClientPlayNetworking.registerGlobalReceiver(BigMessagePayload.TYPE, (payload, context) -> show(payload));
+		ClientPlayNetworking.registerGlobalReceiver(StatusPayload.TYPE, (payload, context) -> {
+			status = payload;
+			statusMs = Util.getMillis();
+		});
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, BlockAttack.id("big_messages"), BigMessages::extract);
 	}
 
@@ -48,9 +60,29 @@ public final class BigMessages {
 
 	private static void extract(GuiGraphicsExtractor graphics) {
 		long now = Util.getMillis();
+		drawStatus(graphics, now);
 		countdown = draw(graphics, countdown, now);
 		popup = draw(graphics, popup, now);
 		info = draw(graphics, info, now);
+	}
+
+	/** Score, wave and lives at the top of the screen, twice normal size: the board is too far away to read text on. */
+	private static void drawStatus(GuiGraphicsExtractor graphics, long now) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (status == null || now - statusMs > STATUS_MS || player == null || !player.getMainHandItem().is(ModItems.REMOTE)) {
+			return;
+		}
+		String text = "Score " + status.score() + "    Wave " + status.wave() + "    Lives " + status.lives();
+		Font font = Minecraft.getInstance().font;
+		int textWidth = font.width(text);
+		float scale = Math.min(2f, graphics.guiWidth() * 0.9f / textWidth);
+		Matrix3x2fStack pose = graphics.pose();
+		pose.pushMatrix();
+		pose.translate(graphics.guiWidth() / 2f, 6);
+		pose.scale(scale, scale);
+		graphics.fill(-textWidth / 2 - 4, -2, textWidth / 2 + 4, font.lineHeight + 1, 0x80000000);
+		graphics.text(font, text, -textWidth / 2, 0, 0xFFFFFFFF, true);
+		pose.popMatrix();
 	}
 
 	/** Draws one message; returns null once it has finished. */

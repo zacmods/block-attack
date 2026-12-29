@@ -66,7 +66,7 @@ public final class BoardVisuals {
 	private static final int PROJECTILE_GLIDE = 1;
 	/** Sounds carry this many blocks. */
 	private static final float SOUND_REACH = 96f;
-	private static final float TEXT_SCALE = 4f;
+	private static final float TEXT_SCALE = 6f;
 
 	/** Width of the Light beams' glass sheath and their bright core, in blocks. */
 	private static final float BEAM = 0.84f;

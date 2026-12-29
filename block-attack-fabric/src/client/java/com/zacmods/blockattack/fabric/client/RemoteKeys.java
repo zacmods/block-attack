@@ -59,7 +59,7 @@ public final class RemoteKeys {
 	}
 
 	/**
-	 * A small, always-there reminder in the bottom-right corner while a Remote is in hand: how to pause
+	 * A small, always-there reminder in the top-right corner, clear of the cannon, while a Remote is in hand: how to pause
 	 * and stop, using whatever keys the player has bound. An unlinked Remote says how to link it.
 	 */
 	private static void extractHint(GuiGraphicsExtractor graphics) {
@@ -80,8 +80,8 @@ public final class RemoteKeys {
 		int pad = 4;
 		int lineHeight = font.lineHeight + 2;
 		int right = graphics.guiWidth() - 6;
-		int bottom = graphics.guiHeight() - 6;
-		int top = bottom - lines.length * lineHeight - pad;
+		int top = 30; // below the score line
+		int bottom = top + lines.length * lineHeight + pad;
 		int left = right - width - pad * 2;
 		graphics.fill(left, top, right, bottom, 0x80000000);
 		for (int i = 0; i < lines.length; i++) {

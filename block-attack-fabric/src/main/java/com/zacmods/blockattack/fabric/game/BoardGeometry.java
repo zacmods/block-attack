@@ -18,7 +18,7 @@ public record BoardGeometry(BlockPos base, Direction facing) {
 	public static final int WIDTH = Layout.WIDTH;
 	public static final int HEIGHT = Layout.HEIGHT;
 	/** How far the board, its score text and passing bonus ships reach beyond the playfield, sideways. */
-	public static final int SIDE_ROOM = 9;
+	public static final int SIDE_ROOM = 13;
 
 	public Direction right() {
 		return facing.getClockWise();

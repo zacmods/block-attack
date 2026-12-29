@@ -19,6 +19,7 @@ public final class Popups {
 
 	public static void initialize() {
 		PayloadTypeRegistry.clientboundPlay().register(BigMessagePayload.TYPE, BigMessagePayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(StatusPayload.TYPE, StatusPayload.CODEC);
 	}
 
 	/** A countdown number ("3", "2", "1"), or "Go!" when {@code go}: huge, in the middle of the screen. */
@@ -46,6 +47,13 @@ public final class Popups {
 			ServerPlayNetworking.send(serverPlayer, new BigMessagePayload(text.getString(), BigMessagePayload.INFO));
 		} else {
 			player.sendOverlayMessage(text);
+		}
+	}
+
+	/** The score line at the top of the player's screen. Without the mod on their client, the board's own text has to do. */
+	public static void status(ServerPlayer player, StatusPayload status) {
+		if (ServerPlayNetworking.canSend(player, StatusPayload.TYPE)) {
+			ServerPlayNetworking.send(player, status);
 		}
 	}
 

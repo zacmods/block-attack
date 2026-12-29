@@ -42,8 +42,12 @@ public record BoardSettings(Difficulty difficulty, FrameStyle frame, BlockTheme 
 
 	public static String difficultyLabel(Difficulty d) {
 		GameRules rules = GameRules.of(d);
-		return d.name().charAt(0) + d.name().substring(1).toLowerCase() + " (" + rules.lives() + " lives, "
+		return difficultyName(d) + " (" + rules.lives() + " lives, "
 				+ rules.maxShots() + (rules.maxShots() == 1 ? " shot)" : " shots)");
+	}
+
+	public static String difficultyName(Difficulty d) {
+		return d.name().charAt(0) + d.name().substring(1).toLowerCase();
 	}
 
 	private static <E> E pick(E[] values, int ordinal, E fallback) {

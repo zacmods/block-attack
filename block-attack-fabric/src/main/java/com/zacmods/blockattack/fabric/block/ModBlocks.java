@@ -32,6 +32,8 @@ public final class ModBlocks {
 			"bunker",
 			BunkerBlock::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).randomTicks()
+					// Drawn fully lit, like the ships, so the board can be played at night. Gives off no light.
+					.emissiveRendering((state, level, pos) -> true)
 	);
 
 	/** What the display entities show: ships, cannon, shots and bombs. Never placed in the world. */
@@ -48,6 +50,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).randomTicks()
 					// Some looks are invisible, so the frame never hides the faces of the blocks beside it.
 					.noOcclusion()
+					.emissiveRendering((state, level, pos) -> true)
 					.lightLevel(state -> state.getValue(FrameBlock.LOOK) == FrameBlock.Look.LIGHT ? 15 : 0)
 	);
 
