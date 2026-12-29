@@ -5,7 +5,7 @@ name: Build
 # and status are also saved to the "builds" branch ("builds-<branch>" for other branches).
 on:
   push:
-    branches: [main, fabric]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

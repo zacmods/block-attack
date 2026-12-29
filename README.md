@@ -2,14 +2,16 @@
 
 A Minecraft mod that builds a giant arcade shooter in the world. A fleet of block-built ships drops in from the sky and marches down toward the ground; you stand back with a Remote and drive the cannon.
 
-Sister mod to [Blockfall](https://github.com/zacmods/blockfall). Planned target: Fabric, Minecraft Java Edition 26.4.
+Sister mod to [Blockfall](https://github.com/zacmods/blockfall). Both can be installed together.
+
+Target: Minecraft Java Edition 26.4, Fabric Loader 0.20.1, Fabric API 0.169.2+26.4.
 
 ## What's here
 
 | Module | Status | What it is |
 | --- | --- | --- |
 | `block-attack-core` | Done | The whole game with no Minecraft code: fleet, cannon, shots, bombs, bunkers, bonus ship, waves, score, saving. |
-| `block-attack-fabric` | Not started | The Fabric mod that builds the board and runs the game on it. |
+| `block-attack-fabric` | Playable; to test and tune in game | The Fabric mod: the Block Attack Base builds the board behind itself and runs the game on it, played with the Remote. Packs `block-attack-core` inside its jar. |
 
 ## How the game plays
 
@@ -33,18 +35,62 @@ All of these numbers are in `GameRules.java`.
 
 **Rewards:** 1 experience for every 2 ships, 10 for each wave cleared, and an emerald for each bonus ship.
 
+## Playing
+
+1. Get a **Block Attack Base** and a **Block Attack Remote**: from the Tools & Utilities creative tab, or crafted in Survival (the recipes unlock once you carry redstone):
+
+   ```
+   Block Attack Base                 Block Attack Remote
+   iron   glass      iron            .       lever       .
+   redst. dispenser  redst.          button  iron ingot  button
+   smooth stone x3                   .       iron ingot  .
+   ```
+
+2. Place the base, looking the way you want the board to face away from you. The board stands just behind it and needs a **clear space 58 wide and 45 tall, one block thick, level with the base**. Grass and snow layers are fine. If something is in the way, sparks mark it. On bumpy ground, put the base a few blocks up.
+3. Right-click the base with the Remote to link them. Right-click again for the **setup menu**: Difficulty, Frame (Metal, Copper, Light beams, Base only, Invisible) and Theme (Concrete, Builder, Wool, Ore blocks). Press **Start**.
+4. Stand about 40 blocks back, so the whole board fits on your screen. Press any game key: after 3-2-1 the fleet drops in.
+
+| Control (while holding the Remote) | Default |
+| --- | --- |
+| Move left / right (hold to keep moving) | Left / Right arrow |
+| Fire (hold to keep firing) | Up arrow, left click or right click |
+| Pause / carry on (after a 3-2-1) | Backspace, from anywhere in range |
+| Stop a paused game | Sneak + Backspace |
+
+Score, wave and lives show at the top of your screen while you hold the Remote. It works up to 80 blocks from the base. Rebind the keys in Options > Controls > Key Binds, under "Block Attack (while holding its Remote)".
+
+**Stopping at the base:** sneak and right-click it to stop the game; again to put the board away. Breaking the base removes everything and drops the base. A game in progress is saved with the world and comes back paused.
+
+**Commands** (operators, for the nearest base within 80 blocks): `/blockattack start [easy|normal|hard]`, `stop`, `pause`, `resume`, `status`, `left`, `right`, `fire`.
+
+## Changing themes and ships
+
+- Each theme is one line in `BlockTheme.java`, listing vanilla block names. Bright blocks work best.
+- Each ship is a small picture in `ShipKind.java` (in `block-attack-core`).
+
+The build writes the models from those two files, so what you see is always exactly what you can hit.
+
 ## Building
 
-You need JDK 21 or newer (the Fabric mod will need JDK 25).
+You need **JDK 25**. The first run downloads Gradle, Minecraft and Fabric, so it takes a few minutes.
 
 ```
-./gradlew test     # run the game-logic unit tests
-./gradlew build
+./gradlew test                                      # game-logic unit tests
+./gradlew :block-attack-fabric:runClient            # start Minecraft with the mod
+./gradlew :block-attack-fabric:runClientGameTest    # play automatically and take screenshots
+./gradlew build                                     # build the mod jar
 ```
 
-Every push to `main` builds and runs the tests on GitHub (Actions tab).
+The jar ends up in `block-attack-fabric/build/libs/blockattack-0.1.0+26.4.jar`. To play it, put it in your `mods` folder along with Fabric API for 26.4.
 
-## How the mod will use it
+Every push to `main` builds on GitHub (Actions tab), runs the unit tests, and then:
+
+- plays on a real dedicated server, stops it mid-game, starts it again and checks the game came back (`SmokeTest.java`);
+- plays in the real game client with real key presses and takes screenshots (`BlockAttackClientTest.java`).
+
+The jar, logs and `screenshots` folder are saved to the `builds` branch.
+
+## How the mod uses the core
 
 ```java
 BlockAttackGame game = new BlockAttackGame(Difficulty.NORMAL, seed);
@@ -82,3 +128,19 @@ for (GameEvent e : game.drainEvents()) {
 | `Input`, `Pos`, `SplitMix64` | Keys, positions, and randomness with savable state |
 
 The tests include `Bot`, a simulated player that plays whole games to check that Easy, Normal and Hard really are in that order.
+
+## Files in block-attack-fabric
+
+| File | What it does |
+| --- | --- |
+| `block/entity/GameBaseBlockEntity` | Builds the board, runs the game each tick, saves it, hands out rewards |
+| `block/GameBaseBlock`, `FrameBlock`, `BunkerBlock` | The block you place; the frame; bunker blocks, whole or cracked |
+| `block/PartBlock`, `game/Part` | Ships, cannon, shots and bombs, as models for display entities |
+| `game/BoardGeometry` | Maps board squares to world positions |
+| `game/BoardVisuals` | Moves everything, debris, effects, sounds, the score text |
+| `game/BoardOwnership`, `game/LoadedBases` | Cleans up blocks whose base is gone; finds the nearest base for commands |
+| `game/BoardSettings`, `BlockTheme`, `FrameStyle` | The setup menu's choices |
+| `item/*`, `network/*`, `command/*` | The Remote, its messages between client and server, and the commands |
+| `client/*` | Keys, setup menu, and on-screen text |
+| `src/modelgen` | Writes the models during the build |
+| `src/gametest` | The client test |
