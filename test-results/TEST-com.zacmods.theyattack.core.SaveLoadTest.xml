@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zacmods.theyattack.core.SaveLoadTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T16:50:50.026Z" hostname="runnervmee2he" time="4.184">
+  <properties/>
+  <testcase name="damagedSavesAreRefusedNotGuessed()" classname="com.zacmods.theyattack.core.SaveLoadTest" time="0.018"/>
+  <testcase name="aPausedGameLoadsPaused()" classname="com.zacmods.theyattack.core.SaveLoadTest" time="0.006"/>
+  <testcase name="everyPhaseSurvivesSaving()" classname="com.zacmods.theyattack.core.SaveLoadTest" time="2.862"/>
+  <testcase name="aLoadedGameCarriesOnExactlyLikeTheOriginal()" classname="com.zacmods.theyattack.core.SaveLoadTest" time="1.297"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zacmods.theyattack.core.TheyAttackGameTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-12-30T16:50:54.213Z" hostname="runnervmee2he" time="0.552">
+  <properties/>
+  <testcase name="theBonusShipCrossesOncePerWaveAndOnlyWithRoom()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.003"/>
+  <testcase name="aBombBreaksABunkerBlockInOneHit()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.002"/>
+  <testcase name="clearingAWaveBringsAFasterOneWithFreshBunkers()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.003"/>
+  <testcase name="extraLivesComeAtEachPointsMarkUpToTheLimit()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.002"/>
+  <testcase name="holdingFireNeverPutsUpMoreShotsThanAllowed()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.004"/>
+  <testcase name="theSameSeedAndKeysGiveTheSameGame()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.01"/>
+  <testcase name="theFleetDropsInThenPlayStarts()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="aShotDestroysTheShipAboveItAndScores()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="aLandedFleetEndsTheGame()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.002"/>
+  <testcase name="theFleetMarchesInsideTheBoardAndDropsAtEachEdge()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.009"/>
+  <testcase name="walkingIntoABombCountsAsAHit()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="pausedGamesHoldStillAndForgetHeldKeys()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="aTapMovesOneBlockAndHoldingKeepsMoving()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="anIdlePlayerLosesButNotAtOnce()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="releaseAllStopsMovingAndFiring()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="aFleetWithItsOuterColumnsGoneMarchesFurther()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="stoppingEndsTheGameFromAnyPhase()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="theCannonsOwnShotsCrackThenBreakBunkerBlocks()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="theCannonStopsAtBothEdges()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.0"/>
+  <testcase name="aBombOnTheCannonCostsALifeAndPlayCarriesOn()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="harderPresetsReallyAreHarder()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.486"/>
+  <testcase name="shootingTheBonusShipScoresAndCountsForRewards()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.002"/>
+  <testcase name="aShotThroughTheGapBetweenColumnsMissesEverything()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.0"/>
+  <testcase name="everyShipStartsInsideTheBoardAndAboveTheBunkers()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="aShotAndABombDestroyEachOtherWhateverTheirSpacing()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.003"/>
+  <testcase name="losingTheLastCannonEndsTheGame()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <testcase name="theFleetSpeedsUpAsShipsAreLostAndWavesPass()" classname="com.zacmods.theyattack.core.TheyAttackGameTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

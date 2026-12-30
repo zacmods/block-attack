@@ -1,0 +1,126 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :they-attack-fabric
+Fabric Loom: 1.19.7
+
+> Task :they-attack-fabric:processModelgenResources NO-SOURCE
+> Task :they-attack-fabric:processClientResources NO-SOURCE
+> Task :they-attack-fabric:processTestResources NO-SOURCE
+> Task :they-attack-fabric:validateAccessWidener NO-SOURCE
+> Task :they-attack-core:compileJava
+> Task :they-attack-core:processResources NO-SOURCE
+> Task :they-attack-core:classes
+> Task :they-attack-core:jar
+> Task :they-attack-core:assemble
+> Task :they-attack-core:compileTestJava
+> Task :they-attack-core:processTestResources NO-SOURCE
+> Task :they-attack-core:testClasses
+
+> Task :they-attack-core:test
+
+LayoutTest > spritesCountFromTheBottomLeft() PASSED
+
+LayoutTest > theFleetHasRoomToMarch() PASSED
+
+LayoutTest > everyShipPictureIsTheRightSizeAndTouchesItsBottomRow() PASSED
+
+LayoutTest > bunkersAreCentredAndClearOfTheCannon() PASSED
+
+RewardsAndHighScoresTest > savesAndSkipsDamagedEntries() PASSED
+
+RewardsAndHighScoresTest > rewardsGrowWithSkill() PASSED
+
+RewardsAndHighScoresTest > keepsTheBestFiveInOrder() PASSED
+
+SaveLoadTest > damagedSavesAreRefusedNotGuessed() PASSED
+
+SaveLoadTest > aPausedGameLoadsPaused() PASSED
+
+> Task :they-attack-fabric:compileJava
+> Task :they-attack-fabric:compileModelgenJava
+> Task :they-attack-fabric:modelgenClasses
+> Task :they-attack-fabric:generateModels
+> Task :they-attack-fabric:processResources
+> Task :they-attack-fabric:classes
+
+> Task :they-attack-core:test
+
+SaveLoadTest > everyPhaseSurvivesSaving() PASSED
+
+> Task :they-attack-fabric:compileClientJava
+> Task :they-attack-fabric:processIncludeJars
+> Task :they-attack-fabric:sourcesJar
+> Task :they-attack-fabric:clientClasses
+> Task :they-attack-fabric:compileTestJava NO-SOURCE
+> Task :they-attack-fabric:testClasses UP-TO-DATE
+> Task :they-attack-fabric:test NO-SOURCE
+> Task :they-attack-fabric:check UP-TO-DATE
+> Task :they-attack-fabric:jar
+> Task :they-attack-fabric:assemble
+> Task :they-attack-fabric:build
+
+> Task :they-attack-core:test
+
+SaveLoadTest > aLoadedGameCarriesOnExactlyLikeTheOriginal() PASSED
+
+TheyAttackGameTest > theBonusShipCrossesOncePerWaveAndOnlyWithRoom() PASSED
+
+TheyAttackGameTest > aBombBreaksABunkerBlockInOneHit() PASSED
+
+TheyAttackGameTest > clearingAWaveBringsAFasterOneWithFreshBunkers() PASSED
+
+TheyAttackGameTest > extraLivesComeAtEachPointsMarkUpToTheLimit() PASSED
+
+TheyAttackGameTest > holdingFireNeverPutsUpMoreShotsThanAllowed() PASSED
+
+TheyAttackGameTest > theSameSeedAndKeysGiveTheSameGame() PASSED
+
+TheyAttackGameTest > theFleetDropsInThenPlayStarts() PASSED
+
+TheyAttackGameTest > aShotDestroysTheShipAboveItAndScores() PASSED
+
+TheyAttackGameTest > aLandedFleetEndsTheGame() PASSED
+
+TheyAttackGameTest > theFleetMarchesInsideTheBoardAndDropsAtEachEdge() PASSED
+
+TheyAttackGameTest > walkingIntoABombCountsAsAHit() PASSED
+
+TheyAttackGameTest > pausedGamesHoldStillAndForgetHeldKeys() PASSED
+
+TheyAttackGameTest > aTapMovesOneBlockAndHoldingKeepsMoving() PASSED
+
+TheyAttackGameTest > anIdlePlayerLosesButNotAtOnce() PASSED
+
+TheyAttackGameTest > releaseAllStopsMovingAndFiring() PASSED
+
+TheyAttackGameTest > aFleetWithItsOuterColumnsGoneMarchesFurther() PASSED
+
+TheyAttackGameTest > stoppingEndsTheGameFromAnyPhase() PASSED
+
+TheyAttackGameTest > theCannonsOwnShotsCrackThenBreakBunkerBlocks() PASSED
+
+TheyAttackGameTest > theCannonStopsAtBothEdges() PASSED
+
+TheyAttackGameTest > aBombOnTheCannonCostsALifeAndPlayCarriesOn() PASSED
+
+TheyAttackGameTest > harderPresetsReallyAreHarder() PASSED
+
+TheyAttackGameTest > shootingTheBonusShipScoresAndCountsForRewards() PASSED
+
+TheyAttackGameTest > aShotThroughTheGapBetweenColumnsMissesEverything() PASSED
+
+TheyAttackGameTest > everyShipStartsInsideTheBoardAndAboveTheBunkers() PASSED
+
+TheyAttackGameTest > aShotAndABombDestroyEachOtherWhateverTheirSpacing() PASSED
+
+TheyAttackGameTest > losingTheLastCannonEndsTheGame() PASSED
+
+TheyAttackGameTest > theFleetSpeedsUpAsShipsAreLostAndWavesPass() PASSED
+
+> Task :they-attack-core:check
+> Task :they-attack-core:build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798649438019.json
+
+BUILD SUCCESSFUL in 19s
+12 actionable tasks: 12 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html

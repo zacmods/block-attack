@@ -1,0 +1,5 @@
+commit=9adac89f8ad6ddc2bdb304e7915973c2e11e54cc
+outcome=success
+smoke=success
+client=success
+run=https://github.com/zacmods/they-attack/actions/runs/52795732288
