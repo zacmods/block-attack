@@ -16,6 +16,7 @@ import com.zacmods.theyattack.fabric.network.SetupNetworking;
 import java.lang.reflect.Field;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.loader.api.FabricLoader;
@@ -89,6 +90,7 @@ public class TheyAttackClientTest implements FabricClientGameTest {
 		context.waitTicks(40);
 		int start = world.getServer().computeOnServer(server -> game(server, at).cannonX());
 		context.takeScreenshot("4-playing-" + name);
+		gallery(context, "fleet-" + name);
 
 		context.getInput().holdKeyFor(InputConstants.KEY_LEFT, 8);
 		context.waitTicks(3);
@@ -103,6 +105,7 @@ public class TheyAttackClientTest implements FabricClientGameTest {
 		}
 		context.waitTicks(4);
 		context.takeScreenshot("5-ship-destroyed-" + name);
+		gallery(context, "action-" + name);
 		context.waitTicks(60);
 		context.takeScreenshot("6-later-" + name);
 		context.getInput().releaseKey(InputConstants.KEY_UP);
@@ -146,6 +149,7 @@ public class TheyAttackClientTest implements FabricClientGameTest {
 		world.getServer().runOnServer(server -> check(game(server, at).wave() == 8 && game(server, at).shipsLeft() == 24
 				&& game(server, at).phase() != TheyAttackGame.Phase.ENTERING, "wave 8 didn't arrive"));
 		context.takeScreenshot("11-wave-8");
+		gallery(context, "wave-8");
 		// Nobody at the controls: sooner or later the bombs or the fleet win.
 		boolean over = false;
 		for (int i = 0; i < 400 && !over; i++) {
@@ -185,6 +189,7 @@ public class TheyAttackClientTest implements FabricClientGameTest {
 		run(world, "setblock 400 " + y + " 400 blockfall:game_base[facing=north]");
 		run(world, "item replace entity @a weapon.mainhand with blockfall:remote[blockfall:remote_link={dimension:\"minecraft:overworld\",pos:[I;400,"
 				+ y + ",400]}]");
+		context.waitTicks(10); // the base joins in on its first tick
 		run(world, "execute as @a at @s run blockfall start easy");
 		context.waitTicks(20);
 		context.getInput().pressKey(InputConstants.KEY_LEFT);
@@ -193,6 +198,11 @@ public class TheyAttackClientTest implements FabricClientGameTest {
 				e -> e.entityTags().contains("blockfall")).size());
 		context.takeScreenshot("13-blockfall-too");
 		check(pieces > 0, "Blockfall didn't start from a key press with They Attack! installed");
+	}
+
+	/** Full-size pictures for the mod's page. */
+	private static void gallery(ClientGameTestContext context, String name) {
+		context.takeScreenshot(TestScreenshotOptions.of("gallery-" + name).withSize(1920, 1080));
 	}
 
 	private static void run(TestSingleplayerContext world, String command) {

@@ -303,7 +303,7 @@ public class GameBaseBlockEntity extends BlockEntity {
 			popupNearby(level, how);
 		}
 		messageNearby(level, Component.literal("They Attack! " + how + ". " + playerName + " scored " + over.score()
-				+ " (wave " + over.wave() + ", " + over.shipsDestroyed() + " ships)."));
+				+ " (wave " + over.wave() + ", " + over.shipsDestroyed() + (over.shipsDestroyed() == 1 ? " ship)." : " ships).")));
 
 		int place = highScores.submit(new HighScores.Entry(playerName, over.score(), over.wave(), game.difficulty()));
 		if (place == 1) {
