@@ -1,4 +1,4 @@
-# Block Attack
+# They Attack!
 
 A Minecraft mod that builds a giant arcade shooter in the world. A fleet of block-built ships drops in from the sky and marches down toward the ground; you stand back with a Remote and drive the cannon.
 
@@ -10,8 +10,8 @@ Target: Minecraft Java Edition 26.4, Fabric Loader 0.20.1, Fabric API 0.169.2+26
 
 | Module | Status | What it is |
 | --- | --- | --- |
-| `block-attack-core` | Done | The whole game with no Minecraft code: fleet, cannon, shots, bombs, bunkers, bonus ship, waves, score, saving. |
-| `block-attack-fabric` | Playable; to test and tune in game | The Fabric mod: the Block Attack Base builds the board behind itself and runs the game on it, played with the Remote. Packs `block-attack-core` inside its jar. |
+| `they-attack-core` | Done | The whole game with no Minecraft code: fleet, cannon, shots, bombs, bunkers, bonus ship, waves, score, saving. |
+| `they-attack-fabric` | Done | The Fabric mod: the They Attack Base builds the board behind itself and runs the game on it, played with the Remote. Packs `they-attack-core` inside its jar. |
 
 ## How the game plays
 
@@ -37,12 +37,12 @@ All of these numbers are in `GameRules.java`.
 
 ## Playing
 
-1. Get a **Block Attack Base** and a **Block Attack Remote**: from the Tools & Utilities creative tab, or crafted in Survival (the recipes unlock once you carry redstone):
+1. Get a **They Attack Base** and a **They Attack Remote**: from the Tools & Utilities creative tab, or crafted in Survival (the recipes unlock once you carry redstone):
 
    ```
-   Block Attack Base                 Block Attack Remote
+   They Attack Base                 They Attack Remote
    iron   glass      iron            .       lever       .
-   redst. dispenser  redst.          button  iron ingot  button
+   redst. target     redst.          button  iron ingot  button
    smooth stone x3                   .       iron ingot  .
    ```
 
@@ -57,16 +57,16 @@ All of these numbers are in `GameRules.java`.
 | Pause / carry on (after a 3-2-1) | Backspace, from anywhere in range |
 | Stop a paused game | Sneak + Backspace |
 
-Score, wave and lives show at the top of your screen while you hold the Remote. It works up to 80 blocks from the base. Rebind the keys in Options > Controls > Key Binds, under "Block Attack (while holding its Remote)".
+Score, wave and lives show at the top of your screen while you hold the Remote. It works up to 80 blocks from the base. Rebind the keys in Options > Controls > Key Binds, under "They Attack! (while holding its Remote)".
 
 **Stopping at the base:** sneak and right-click it to stop the game; again to put the board away. Breaking the base removes everything and drops the base. A game in progress is saved with the world and comes back paused.
 
-**Commands** (operators, for the nearest base within 80 blocks): `/blockattack start [easy|normal|hard]`, `stop`, `pause`, `resume`, `status`, `left`, `right`, `fire`.
+**Commands** (operators, for the nearest base within 80 blocks): `/theyattack start [easy|normal|hard]`, `stop`, `pause`, `resume`, `status`, `left`, `right`, `fire`.
 
 ## Changing themes and ships
 
 - Each theme is one line in `BlockTheme.java`, listing vanilla block names. Bright blocks work best.
-- Each ship is a small picture in `ShipKind.java` (in `block-attack-core`).
+- Each ship is a small picture in `ShipKind.java` (in `they-attack-core`).
 
 The build writes the models from those two files, so what you see is always exactly what you can hit.
 
@@ -76,24 +76,26 @@ You need **JDK 25**. The first run downloads Gradle, Minecraft and Fabric, so it
 
 ```
 ./gradlew test                                      # game-logic unit tests
-./gradlew :block-attack-fabric:runClient            # start Minecraft with the mod
-./gradlew :block-attack-fabric:runClientGameTest    # play automatically and take screenshots
+./gradlew :they-attack-fabric:runClient            # start Minecraft with the mod
+./gradlew :they-attack-fabric:runClientGameTest    # play automatically and take screenshots
 ./gradlew build                                     # build the mod jar
 ```
 
-The jar ends up in `block-attack-fabric/build/libs/blockattack-0.1.0+26.4.jar`. To play it, put it in your `mods` folder along with Fabric API for 26.4.
+The jar ends up in `they-attack-fabric/build/libs/theyattack-1.0.0+26.4.jar`. To play it, put it in your `mods` folder along with Fabric API for 26.4.
 
 Every push to `main` builds on GitHub (Actions tab), runs the unit tests, and then:
 
 - plays on a real dedicated server, stops it mid-game, starts it again and checks the game came back (`SmokeTest.java`);
-- plays in the real game client with real key presses and takes screenshots (`BlockAttackClientTest.java`).
+- plays in the real game client with real key presses and takes screenshots (`TheyAttackClientTest.java`).
+
+Both tests run with Blockfall installed as well, to check the two get along.
 
 The jar, logs and `screenshots` folder are saved to the `builds` branch.
 
 ## How the mod uses the core
 
 ```java
-BlockAttackGame game = new BlockAttackGame(Difficulty.NORMAL, seed);
+TheyAttackGame game = new TheyAttackGame(Difficulty.NORMAL, seed);
 game.start();
 
 // From the Remote's packets. Every key is held, FIRE included:
@@ -115,11 +117,11 @@ for (GameEvent e : game.drainEvents()) {
 - `save()` and `load()` keep a game as one line of text. `load` throws `IllegalArgumentException` on a damaged save.
 - Call `setPaused(true)` when any of the board's chunks unloads, and `releaseAll()` when the player puts the Remote away or walks out of range.
 
-## Files in block-attack-core
+## Files in they-attack-core
 
 | File | What it does |
 | --- | --- |
-| `BlockAttackGame` | The game: phases, movement, hits, waves, scoring, saving |
+| `TheyAttackGame` | The game: phases, movement, hits, waves, scoring, saving |
 | `GameRules`, `Difficulty` | Every timing and difficulty number |
 | `Layout` | Board size and where everything stands |
 | `ShipKind`, `Sprite` | The ship designs. Hits use the same pictures, so a shot through a gap misses |
@@ -129,7 +131,7 @@ for (GameEvent e : game.drainEvents()) {
 
 The tests include `Bot`, a simulated player that plays whole games to check that Easy, Normal and Hard really are in that order.
 
-## Files in block-attack-fabric
+## Files in they-attack-fabric
 
 | File | What it does |
 | --- | --- |

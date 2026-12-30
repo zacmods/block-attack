@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "theyattack-gametest",
+	"version": "1.0.0",
+	"name": "They Attack client test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.zacmods.theyattack.gametest.TheyAttackClientTest"
+		]
+	},
+	"depends": {
+		"theyattack": "*"
+	}
+}

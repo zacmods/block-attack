@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "theyattack:block/game_base_top",
+    "front": "theyattack:block/game_base_front",
+    "side": "theyattack:block/game_base_side"
+  }
+}

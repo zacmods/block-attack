@@ -9,9 +9,9 @@ pluginManagement {
     }
 }
 
-rootProject.name = "block-attack"
+rootProject.name = "they-attack"
 
 // The game logic on its own (plain Java, unit-tested).
-include("block-attack-core")
+include("they-attack-core")
 // The Fabric mod for Minecraft Java Edition 26.4.
-include("block-attack-fabric")
+include("they-attack-fabric")

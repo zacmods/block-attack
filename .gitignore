@@ -21,3 +21,6 @@ run-data/
 # OS
 .DS_Store
 Thumbs.db
+
+# Mod jars added to test runs
+compat/

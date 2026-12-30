@@ -1,0 +1,94 @@
+// Based on FabricMC's example mod for Minecraft 26.4.
+// It is unobfuscated, so this uses the non-remapping Loom plugin and Mojang's own names.
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = "theyattack"
+}
+
+loom {
+	// Client-only code (keybinds, rendering) lives in src/client so it can never load on a server.
+	splitEnvironmentSourceSets()
+
+	mods {
+		"theyattack" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// The game logic. Packed inside the mod jar so players install a single file.
+	implementation project(":they-attack-core")
+	include project(":they-attack-core")
+
+	// Any mod jars in the compat folder join the test runs only. The GitHub build puts Blockfall there.
+	runtimeOnly fileTree(dir: "compat", include: "*.jar")
+}
+
+// The client test (src/gametest) runs the real game, plays a little and takes screenshots. See README.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "theyattack-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+// The models of the ships, cannon, shots and bombs are written during the build from the sprites in
+// they-attack-core and the themes in BlockTheme.java, so changing either needs nothing else.
+sourceSets {
+	modelgen {
+		compileClasspath += sourceSets.main.output.classesDirs + sourceSets.main.compileClasspath
+		runtimeClasspath += sourceSets.main.output.classesDirs + sourceSets.main.compileClasspath
+	}
+}
+def generatedResources = layout.buildDirectory.dir("generated/resources")
+tasks.register("generateModels", JavaExec) {
+	classpath = sourceSets.modelgen.runtimeClasspath
+	mainClass = "com.zacmods.theyattack.modelgen.ModelWriter"
+	args generatedResources.get().asFile.absolutePath
+	outputs.dir(generatedResources)
+}
+sourceSets.main.resources.srcDir(generatedResources)
+tasks.named("processResources") { dependsOn("generateModels") }
+tasks.matching { it.name == "sourcesJar" }.configureEach { dependsOn("generateModels") }
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+jar {
+	def projectName = base.archivesName.get()
+	from(rootProject.file("LICENSE")) {
+		rename { "${it}_${projectName}" }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

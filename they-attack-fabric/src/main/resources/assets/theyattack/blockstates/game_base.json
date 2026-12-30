@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "theyattack:block/game_base",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "theyattack:block/game_base",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "theyattack:block/game_base"
+    },
+    "facing=west": {
+      "model": "theyattack:block/game_base",
+      "y": 90
+    }
+  }
+}

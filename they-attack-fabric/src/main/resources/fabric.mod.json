@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "theyattack",
+	"version": "${version}",
+	"name": "They Attack!",
+	"description": "A giant arcade shooter you build and play in the world: a fleet of block-built ships marches down from the sky.",
+	"authors": [
+		"ZacMods"
+	],
+	"license": "MIT",
+	"contact": {
+		"sources": "https://github.com/zacmods/block-attack",
+		"issues": "https://github.com/zacmods/block-attack/issues"
+	},
+	"icon": "assets/theyattack/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zacmods.theyattack.fabric.TheyAttack"
+		],
+		"client": [
+			"com.zacmods.theyattack.fabric.client.TheyAttackClient"
+		]
+	},
+	"mixins": [
+		"theyattack.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

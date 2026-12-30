@@ -1,0 +1,13 @@
+{
+  "block.theyattack.game_base": "They Attack Base",
+  "block.theyattack.bunker": "They Attack Bunker",
+  "block.theyattack.frame": "They Attack Frame",
+  "block.theyattack.part": "They Attack Piece",
+  "item.theyattack.remote": "They Attack Remote",
+  "item.theyattack.remote.linked": "Linked to the They Attack Base at %s, %s, %s",
+  "key.category.theyattack.controls": "They Attack! (while holding its Remote)",
+  "key.theyattack.left": "Move left",
+  "key.theyattack.right": "Move right",
+  "key.theyattack.fire": "Fire (hold to keep firing)",
+  "key.theyattack.pause": "Pause / continue (Sneak: stop)"
+}

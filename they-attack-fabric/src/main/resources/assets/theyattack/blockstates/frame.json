@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "look=metal": {
+      "model": "theyattack:block/frame"
+    },
+    "look=copper": {
+      "model": "minecraft:block/cut_copper"
+    },
+    "look=light": {
+      "model": "theyattack:block/hidden"
+    }
+  }
+}
