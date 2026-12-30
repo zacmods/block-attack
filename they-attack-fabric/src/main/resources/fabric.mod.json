@@ -9,8 +9,8 @@
 	],
 	"license": "MIT",
 	"contact": {
-		"sources": "https://github.com/zacmods/block-attack",
-		"issues": "https://github.com/zacmods/block-attack/issues"
+		"sources": "https://github.com/zacmods/they-attack",
+		"issues": "https://github.com/zacmods/they-attack/issues"
 	},
 	"icon": "assets/theyattack/icon.png",
 	"environment": "*",
