@@ -200,9 +200,14 @@ public class TheyAttackClientTest implements FabricClientGameTest {
 		check(pieces > 0, "Blockfall didn't start from a key press with They Attack! installed");
 	}
 
-	/** Full-size pictures for the mod's page. */
+	/** Full-size pictures for the mod's page, without the interface. */
 	private static void gallery(ClientGameTestContext context, String name) {
+		// F1 hides the interface, which would be drawn in the wrong place at this size.
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		context.waitTick();
 		context.takeScreenshot(TestScreenshotOptions.of("gallery-" + name).withSize(1920, 1080));
+		context.getInput().pressKey(InputConstants.KEY_F1);
+		context.waitTick();
 	}
 
 	private static void run(TestSingleplayerContext world, String command) {
